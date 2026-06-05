@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎈 六一儿童节快乐！</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Long+Cang&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cyan: #00e5ff;
+    --cyan-dark: #0088aa;
+    --pink: #ff69b4;
+    --pink-hot: #ff1493;
+    --gold: #ffd700;
+    --deep-bg: #020a14;
+  }
+
+  body {
+    width: 100vw;
+    min-height: 100vh;
+    font-family: 'ZCOOL XiaoWei', 'ZCOOL QingKe HuangYou', 'Long Cang', '楷体', KaiTi, serif;
+    background: var(--deep-bg);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #c8e8f8;
+    position: relative;
+  }
+
+  /* === Tech Grid === */
+  .tech-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 8s linear infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes gridShift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(60px, 60px); }
+  }
+
+  /* === Scan Lines === */
+  .scan-lines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,229,255,0.012) 2px, rgba(0,229,255,0.012) 4px
+    );
+    pointer-events: none; z-index: 1;
+  }
+
+  /* === Glow Orbs === */
+  .glow {
+    position: fixed; border-radius: 50%; filter: blur(120px);
+    pointer-events: none; z-index: 0; opacity: 0.2;
+  }
+  .glow-1 { width: 500px; height: 500px; top: -150px; right: -100px;
+    background: radial-gradient(circle, var(--cyan), transparent 70%); }
+  .glow-2 { width: 400px; height: 400px; bottom: -100px; left: -100px;
+    background: radial-gradient(circle, var(--pink-hot), transparent 70%); }
+
+  /* === Particles === */
+  .particles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100vh) translateX(40px) scale(1); opacity: 0; }
+  }
+
+  /* === Header === */
+  .header {
+    position: relative; z-index: 10;
+    margin-top: 40px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .tech-label {
+    font-family: 'Orbitron', 'ZCOOL XiaoWei', sans-serif;
+    font-size: 0.65em;
+    letter-spacing: 10px;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(0,229,255,0.6);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-family: 'ZCOOL QingKe HuangYou', 'ZCOOL XiaoWei', 'Long Cang', '楷体', KaiTi, serif;
+    font-size: 3.8em;
+    background: linear-gradient(180deg,
+      #ffffff 0%, #a0f0ff 15%, #ff99cc 40%,
+      #ff69b4 65%, var(--cyan) 85%, #0088cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter:
+      drop-shadow(0 0 20px rgba(0,229,255,0.7))
+      drop-shadow(0 0 45px rgba(255,105,180,0.5))
+      drop-shadow(0 0 80px rgba(0,229,255,0.35));
+    letter-spacing: 4px;
+    line-height: 1.4;
+  }
+
+  .deco {
+    font-size: 1.4em;
+    margin-top: 8px;
+    color: var(--cyan);
+    letter-spacing: 8px;
+    text-shadow: 0 0 10px rgba(0,229,255,0.5);
+  }
+
+  .whisper-heart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .heart-rotate {
+    font-size: 2em;
+    animation: heartSpin 3s ease-in-out infinite;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 8px rgba(255,105,180,0.6)) drop-shadow(0 0 15px rgba(0,229,255,0.3));
+  }
+  .heart-rotate.delay {
+    animation-delay: 1.5s;
+  }
+  @keyframes heartSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(15deg) scale(1.2); }
+    50% { transform: rotate(0deg) scale(1); }
+    75% { transform: rotate(-15deg) scale(1.2); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .whisper {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 1.15em;
+    color: rgba(200,230,240,0.85);
+    text-shadow: 0 0 8px rgba(0,229,255,0.4);
+    letter-spacing: 4px;
+    padding: 0 12px;
+  }
+
+  /* === Video Box === */
+  .video-box {
+    position: relative; z-index: 10;
+    width: 90%;
+    max-width: 750px;
+    margin-top: 24px;
+    padding: 12px;
+    background: rgba(5,15,30,0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(0,229,255,0.2);
+    box-shadow:
+      0 12px 50px rgba(0,0,0,0.6),
+      0 0 20px rgba(0,229,255,0.1),
+      0 0 40px rgba(255,105,180,0.08);
+  }
+  .video-box video {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+  }
+
+  /* === Message Box === */
+  .msg-box {
+    position: relative; z-index: 10;
+    margin: 30px 20px 50px;
+    padding: 30px 45px;
+    background: rgba(5,15,30,0.65);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(0,229,255,0.2);
+    box-shadow:
+      0 8px 40px rgba(0,0,0,0.5),
+      0 0 15px rgba(0,229,255,0.1);
+    text-align: center;
+  }
+  .msg-box .line-main {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', 'ZCOOL QingKe HuangYou', '楷体', KaiTi, serif;
+    font-size: 2.2em;
+    color: #ff80b0;
+    text-shadow:
+      0 0 12px rgba(255,105,180,0.6),
+      0 0 30px rgba(0,229,255,0.3);
+    letter-spacing: 4px;
+    line-height: 1.7;
+  }
+  .msg-box .line-sub {
+    font-family: 'Long Cang', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 1.4em;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,229,255,0.5);
+    letter-spacing: 3px;
+    margin-top: 10px;
+  }
+
+  /* === Floating Hearts === */
+  .hearts-layer {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+  .floating-heart {
+    position: absolute;
+    animation: riseUp 9s ease-in both;
+    font-size: 1.3em;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px rgba(255,105,180,0.4));
+  }
+  @keyframes riseUp {
+    0% { bottom: -5%; opacity: 0; transform: translateX(0); }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.3; }
+    100% { bottom: 105%; opacity: 0; transform: translateX(30px); }
+  }
+
+  /* === Background Music Player === */
+  .bg-audio-player {
+    position: fixed; bottom: 25px; right: 25px; z-index: 100;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .audio-toggle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(5,15,30,0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: #c8e8f8;
+    font-size: 1.3em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px rgba(0,229,255,0.15);
+  }
+  .audio-toggle:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 25px rgba(0,229,255,0.35);
+  }
+
+  /* === Logout === */
+  .btn-out {
+    position: fixed; top: 18px; right: 18px; z-index: 100;
+    padding: 10px 22px;
+    font-family: 'Orbitron', 'ZCOOL XiaoWei', '楷体', KaiTi, serif;
+    font-size: 0.75em;
+    letter-spacing: 2px;
+    color: rgba(200,230,240,0.7);
+    background: rgba(5,15,30,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-out:hover {
+    background: rgba(0,40,60,0.5);
+    border-color: var(--cyan);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0,229,255,0.25);
+  }
+
+  /* === Countdown Overlay === */
+  .countdown-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 999;
+    background: rgba(2,10,20,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    transition: opacity 0.3s ease;
+  }
+  .countdown-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .countdown-number {
+    font-family: 'Orbitron', 'ZCOOL QingKe HuangYou', 'ZCOOL XiaoWei', sans-serif;
+    font-size: 30em;
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+      0 0 30px rgba(255,255,255,1),
+      0 0 60px rgba(255,200,220,1),
+      0 0 120px rgba(255,120,170,0.9),
+      0 0 200px rgba(255,60,120,0.7),
+      0 0 300px rgba(255,30,90,0.5);
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: scale(3);
+  }
+  .countdown-number.show {
+    animation: countIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  .countdown-number.hold {
+    opacity: 1;
+    transform: scale(1);
+    animation: countHold 0.55s ease-in-out infinite;
+  }
+  .countdown-number.out {
+    animation: countOut 0.25s ease-in forwards;
+  }
+  @keyframes countIn {
+    0% { transform: scale(3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes countHold {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  @keyframes countOut {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0; }
+  }
+  .countdown-rays {
+    position: absolute;
+    width: 700px; height: 700px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, rgba(255,150,180,0.25) 5deg, transparent 10deg,
+      transparent 20deg, rgba(255,120,160,0.2) 25deg, transparent 30deg,
+      transparent 40deg, rgba(255,150,180,0.25) 45deg, transparent 50deg,
+      transparent 60deg, rgba(255,120,160,0.2) 65deg, transparent 70deg,
+      transparent 80deg, rgba(255,150,180,0.25) 85deg, transparent 90deg,
+      transparent 100deg, rgba(255,120,160,0.2) 105deg, transparent 110deg,
+      transparent 120deg, rgba(255,150,180,0.25) 125deg, transparent 130deg,
+      transparent 140deg, rgba(255,120,160,0.2) 145deg, transparent 150deg,
+      transparent 160deg, rgba(255,150,180,0.25) 165deg, transparent 170deg,
+      transparent 180deg, rgba(255,120,160,0.2) 185deg, transparent 190deg,
+      transparent 200deg, rgba(255,150,180,0.25) 205deg, transparent 210deg,
+      transparent 220deg, rgba(255,120,160,0.2) 225deg, transparent 230deg,
+      transparent 240deg, rgba(255,150,180,0.25) 245deg, transparent 250deg,
+      transparent 260deg, rgba(255,120,160,0.2) 265deg, transparent 270deg,
+      transparent 280deg, rgba(255,150,180,0.25) 285deg, transparent 290deg,
+      transparent 300deg, rgba(255,120,160,0.2) 305deg, transparent 310deg,
+      transparent 320deg, rgba(255,150,180,0.25) 325deg, transparent 330deg,
+      transparent 340deg, rgba(255,120,160,0.2) 345deg, transparent 350deg
+    );
+    border-radius: 50%;
+    animation: raySpin 2s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes raySpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  /* === Side Princess Decorations === */
+  .side-princess {
+    position: fixed;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+  }
+  .side-princess.left {
+    left: 50px;
+    top: 50%;
+  }
+  .side-princess.right {
+    right: 50px;
+    top: 50%;
+  }
+  .side-princess.show {
+    opacity: 1;
+  }
+  .side-princess.left.show {
+    transform: translateY(-50%) scale(1);
+  }
+  .side-princess.right.show {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .princess-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Tech ring around princess */
+  .princess-ring {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,229,255,0.35);
+    box-shadow:
+      0 0 20px rgba(0,229,255,0.5),
+      0 0 50px rgba(255,105,180,0.3),
+      0 0 80px rgba(0,229,255,0.2),
+      inset 0 0 20px rgba(0,229,255,0.1);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Rotating hex ring */
+  .princess-hex-ring {
+    position: absolute;
+    width: 265px;
+    height: 265px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255,105,180,0.35);
+    animation: hexSpin 6s linear infinite;
+  }
+  @keyframes hexSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .princess-photo {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: princessBounce 2s ease-in-out infinite;
+    box-shadow:
+      0 0 20px rgba(255,105,180,0.7),
+      0 0 40px rgba(0,229,255,0.4);
+    z-index: 2;
+    position: relative;
+    border: 3px solid rgba(255,200,150,0.5);
+  }
+  .princess-photo.delay {
+    animation-delay: 0.6s;
+  }
+  @keyframes princessBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    15% { transform: translateY(-20px) rotate(5deg) scale(1.1); }
+    30% { transform: translateY(0) rotate(0deg) scale(1); }
+    45% { transform: translateY(-12px) rotate(-5deg) scale(1.06); }
+    60% { transform: translateY(0) rotate(0deg) scale(1); }
+  }
+
+  /* Princess sparkles */
+  .princess-sparkles {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+  .princess-sparkle {
+    position: absolute;
+    font-size: 1.4em;
+    animation: sparkleFloat 2.8s ease-in-out infinite;
+    opacity: 0;
+  }
+  .princess-sparkle:nth-child(1) { top: -5px; left: 25%; animation-delay: 0s; }
+  .princess-sparkle:nth-child(2) { top: 8px; right: 8%; animation-delay: 0.5s; }
+  .princess-sparkle:nth-child(3) { top: 38%; right: -12px; animation-delay: 1.0s; }
+  .princess-sparkle:nth-child(4) { bottom: 5px; right: 20%; animation-delay: 1.5s; }
+  .princess-sparkle:nth-child(5) { bottom: 0px; left: 35%; animation-delay: 2.0s; }
+  .princess-sparkle:nth-child(6) { top: 42%; left: -10px; animation-delay: 2.5s; }
+  @keyframes sparkleFloat {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    25% { opacity: 1; transform: translateY(-12px) scale(1.4); }
+    50% { opacity: 0.7; transform: translateY(-22px) scale(1); }
+    75% { opacity: 0.3; transform: translateY(-30px) scale(0.6); }
+    100% { opacity: 0; transform: translateY(-38px) scale(0); }
+  }
+
+  /* === Responsive === */
+  @media (max-width: 1200px) {
+    .side-princess { display: none; }
+    .countdown-number { font-size: 22em; }
+  }
+  @media (max-width: 768px) {
+    .countdown-number { font-size: 14em; }
+    .header h1 { font-size: 2em; }
+    .video-box { width: 96%; padding: 8px; }
+    .msg-box { padding: 20px 24px; }
+    .msg-box .line-main { font-size: 1.5em; }
+    .msg-box .line-sub { font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="tech-grid"></div>
+  <div class="scan-lines"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="River01_L.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Countdown Overlay -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-wrapper">
+      <div class="countdown-rays"></div>
+      <span class="countdown-number" id="countdownNum">3</span>
+    </div>
+  </div>
+
+  <!-- Side Princesses -->
+  <div class="side-princess left" id="princessLeft">
+    <div class="princess-container">
+      <div class="princess-ring"></div>
+      <div class="princess-hex-ring"></div>
+      <img class="princess-photo" src="01.jpg" alt="公主1">
+      <div class="princess-sparkles">
+        <span class="princess-sparkle">✨</span><span class="princess-sparkle">💫</span>
+        <span class="princess-sparkle">⭐</span><span class="princess-sparkle">👑</span>
+        <span class="princess-sparkle">💫</span><span class="princess-sparkle">✨</span>
+      </div>
+    </div>
+  </div>
+  <div class="side-princess right" id="princessRight">
+    <div class="princess-container">
+      <div class="princess-ring"></div>
+      <div class="princess-hex-ring"></div>
+      <img class="princess-photo delay" src="02.jpg" alt="公主2">
+      <div class="princess-sparkles">
+        <span class="princess-sparkle">✨</span><span class="princess-sparkle">💫</span>
+        <span class="princess-sparkle">⭐</span><span class="princess-sparkle">👑</span>
+        <span class="princess-sparkle">💫</span><span class="princess-sparkle">✨</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <button class="btn-out" onclick="logout()">🚪 EXIT</button>
+
+  <!-- Title -->
+  <div class="header">
+    <div class="tech-label">✦ CHILDREN'S DAY PROTOCOL ✦</div>
+    <h1>🎈 祝亲爱的胡胡小朋友六一儿童节快乐 🎈</h1>
+    <div class="deco">🍭 ✨ 🎀 💖 🎠 🎀 ✨ 🍬</div>
+    <div class="whisper-heart">
+      <span class="heart-rotate">💗</span>
+      <span class="heart-rotate delay">💖</span>
+      <p class="whisper">我会一直想念你的</p>
+    </div>
+  </div>
+
+  <!-- Video -->
+  <div class="video-box" id="videoBox">
+    <video id="mainVideo" controls playsinline onerror="document.getElementById('videoBox').style.display='none'">
+      <source src="wangdan.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Message -->
+  <div class="msg-box">
+    <p class="line-main">🍭 亲爱的胡胡小朋友，六一儿童节快乐！愿你永远开心快乐！🍭</p>
+    <p class="line-sub">刘铮陪你一起过节哦！🎠💕</p>
+  </div>
+
+  <!-- Audio Toggle -->
+  <div class="bg-audio-player">
+    <button class="audio-toggle" id="muteToggle" onclick="toggleMute()" title="音乐开关">🔊</button>
+  </div>
+
+<script>
+// ============ Auth Check ============
+function checkAuth() {
+  const t = localStorage.getItem('leyuan_token');
+  if (t !== 'xiaoxiao-leyuan-2026') { window.location.href = 'index.html'; return false; }
+  return true;
+}
+function logout() {
+  localStorage.removeItem('leyuan_token');
+  window.location.href = 'index.html';
+}
+
+// ============ Music ============
+let musicPlaying = false;
+const bgMusic = document.getElementById('bgMusic');
+const muteToggle = document.getElementById('muteToggle');
+
+function toggleMute() {
+  if (musicPlaying) {
+    bgMusic.pause();
+    muteToggle.textContent = '🔇';
+    musicPlaying = false;
+  } else {
+    bgMusic.play().catch(() => {});
+    muteToggle.textContent = '🔊';
+    musicPlaying = true;
+  }
+}
+
+// ============ Hearts ============
+function spawnHeart() {
+  const hearts = ['💕','💖','💗','💝','💘','❤️','💓','✨','👑','🎀'];
+  const h = document.createElement('span');
+  h.className = 'floating-heart';
+  h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  h.style.left = Math.random() * 90 + '%';
+  h.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  document.getElementById('heartsLayer').appendChild(h);
+  setTimeout(() => h.remove(), 10000);
+}
+
+// ============ Particles ============
+(function spawnParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#00e5ff', '#ff69b4', '#ffd700', '#ff1493', '#ffffff'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = -(Math.random() * 20) + '%';
+    p.style.width = (Math.random() * 3 + 1) + 'px';
+    p.style.height = p.style.width;
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.boxShadow = '0 0 ' + (Math.random() * 6 + 2) + 'px ' + p.style.background;
+    container.appendChild(p);
+  }
+})();
+
+// ============ Init ============
+(async () => {
+  if (!(await checkAuth())) return;
+
+  const vid = document.getElementById('mainVideo');
+  const overlay = document.getElementById('countdownOverlay');
+  const countNum = document.getElementById('countdownNum');
+  const nums = [3, 2, 1];
+  let idx = 0;
+
+  function showCountdown() {
+    if (idx >= nums.length) {
+      // Countdown done — fade overlay
+      overlay.style.transition = 'opacity 0.5s ease';
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.remove(), 500);
+
+      // Auto-play video muted
+      vid.muted = true;
+      vid.play().catch(() => {});
+
+      // Auto-play music
+      bgMusic.volume = 0.85;
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        muteToggle.textContent = '🔊';
+      }).catch(() => {
+        muteToggle.textContent = '🔇';
+      });
+
+      // Hearts
+      setInterval(spawnHeart, 900);
+      for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 600);
+
+      // Show princesses
+      setTimeout(() => {
+        document.getElementById('princessLeft').classList.add('show');
+        document.getElementById('princessRight').classList.add('show');
+      }, 300);
+      return;
+    }
+
+    // Phase 1: Number zooms in (0.35s)
+    countNum.textContent = nums[idx];
+    countNum.className = 'countdown-number show';
+
+    // Phase 2: Number holds steady with pulse (0.7s)
+    setTimeout(() => {
+      countNum.className = 'countdown-number hold';
+    }, 350);
+
+    // Phase 3: Number zooms out (0.25s), then next number (0.15s gap)
+    setTimeout(() => {
+      countNum.className = 'countdown-number out';
+    }, 1050);
+
+    idx++;
+    setTimeout(showCountdown, 1300);
+  }
+
+  showCountdown();
+})();
+</script>
+</body>
+</html>
